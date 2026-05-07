@@ -5,6 +5,8 @@ import com.example.user_service.dto.PingResponseDto;
 import com.example.user_service.dto.UpdateUserRequestDto;
 import com.example.user_service.dto.UserResponseDto;
 import com.example.user_service.service.UserService;
+import io.swagger.v3.oas.annotations.Operation;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
@@ -20,13 +22,15 @@ public class UserController {
     private final UserService userService;
 
     @GetMapping("/ping")
+    @Operation(summary = "Проверка отклика сервиса User")
     public PingResponseDto ping() {
+        System.out.println("ping");
         return new PingResponseDto("OK");
     }
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public UserResponseDto createUser(CreateUserRequestDto requestDto) {
+    public UserResponseDto createUser(@Valid CreateUserRequestDto requestDto) {
         return userService.createUser(requestDto);
     }
 

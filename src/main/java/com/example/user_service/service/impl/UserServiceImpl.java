@@ -42,7 +42,7 @@ public class UserServiceImpl implements UserService {
                 .isActivate(true)
                 .build();
 
-        User savedUser = userRepository.save(user);
+        User savedUser = userRepository.saveAndFlush(user);
 
         return userMapper.toResponseDto(savedUser);
     }

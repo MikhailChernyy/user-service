@@ -13,4 +13,13 @@ spring:
     name: user-service
 
 server:
-  port: 8080
+  port: 8081
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+
+gateway:
+  url: http://localhost:8080
